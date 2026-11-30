@@ -1,13 +1,14 @@
+from models.car import Car
+from models.truck import Truck
+from models.motorcycle import Motorcycle
 
-from models.car import Car 
 
 def main():
-    car = Car("Dodge", "Challenger", 2019, doors=4) 
-    
-    car.accelerate(60)
-    print(car.get_info())
-    car.brake(30)
-    print(car)
+    for v in (Car("Dodge", "Charger", 2019, 4),
+              Truck("Volvo", "FH16", 2020, 20),
+              Motorcycle("Yamaha", "YZF-R7", 2023, False)):
+        print(v.get_info())
+
 
 if __name__ == "__main__":
     main()
