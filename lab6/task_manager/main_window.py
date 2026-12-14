@@ -55,9 +55,10 @@ class MainWindow(QMainWindow):
         # Сигналы
         self.btn_add.clicked.connect(self.add_task)
         self.input_task.returnPressed.connect(self.add_task)
+        self.btn_delete.clicked.connect(self.delete_task)
 
     def add_task(self):
-        " Связь кнопки Добавить и ввода"
+        """Добавляет задачу из поля ввода в список."""
         text = self.input_task.text().strip()
 
         if not text:
@@ -70,3 +71,18 @@ class MainWindow(QMainWindow):
 
         self.task_list.addItem(text)
         self.input_task.clear()
+
+    def delete_task(self):
+        "Удаляет выбранную в списке задачу."
+        current_item = self.task_list.currentItem()
+
+        if current_item is None:
+            QMessageBox.warning(
+                self,
+                "Задача не выбрана",
+                "Выберите задачу для удаления",
+            )
+            return
+
+        row = self.task_list.row(current_item)
+        self.task_list.takeItem(row)
