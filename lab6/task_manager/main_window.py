@@ -17,6 +17,13 @@ class MainWindow(QMainWindow):
         self.setWindowTitle("Менеджер задач")
         self.resize(500, 400)
 
+        self.init_ui()
+        self.connect_signals()
+        self.update_counter()
+
+    # Инициализация интерфейса
+    def init_ui(self):
+        """Создаёт все виджеты и размещает их в окне."""
         # Элементы интерфейса
         self.label_new_task = QLabel("Новая задача")
 
@@ -52,20 +59,15 @@ class MainWindow(QMainWindow):
         central_widget.setLayout(main_layout)
         self.setCentralWidget(central_widget)
 
-        # Сигналы
+    # Подключение сигналов
+    def connect_signals(self):
+        """Связывает сигналы виджетов с методами-обработчиками."""
         self.btn_add.clicked.connect(self.add_task)
         self.input_task.returnPressed.connect(self.add_task)
         self.btn_delete.clicked.connect(self.delete_task)
         self.btn_clear.clicked.connect(self.clear_tasks)
 
-        # Начальное состояние
-        self.update_counter()
-
-    def update_counter(self):
-        """Обновляет QLabel с количеством задач в списке."""
-        count = self.task_list.count()
-        self.label_count.setText(f"Количество задач: {count}")
-
+    # Обработчики действий пользователя
     def add_task(self):
         """Добавляет задачу из поля ввода в список."""
         text = self.input_task.text().strip()
@@ -132,3 +134,8 @@ class MainWindow(QMainWindow):
 
         self.task_list.clear()
         self.update_counter()
+
+    def update_counter(self):
+        """Обновляет QLabel с количеством задач в списке."""
+        count = self.task_list.count()
+        self.label_count.setText(f"Количество задач: {count}")
