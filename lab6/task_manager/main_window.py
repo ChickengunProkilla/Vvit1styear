@@ -17,7 +17,7 @@ class MainWindow(QMainWindow):
         self.setWindowTitle("Менеджер задач")
         self.resize(500, 400)
 
-        # Элементы интерфейса
+        # --- Элементы интерфейса ---
         self.label_new_task = QLabel("Новая задача")
 
         self.input_task = QLineEdit()
@@ -32,7 +32,7 @@ class MainWindow(QMainWindow):
 
         self.label_count = QLabel("Количество задач: 0")
 
-        # Компоновка
+        # --- Компоновка ---
         input_layout = QHBoxLayout()
         input_layout.addWidget(self.label_new_task)
         input_layout.addWidget(self.input_task)
@@ -52,10 +52,11 @@ class MainWindow(QMainWindow):
         central_widget.setLayout(main_layout)
         self.setCentralWidget(central_widget)
 
-        # Сигналы
+        # --- Сигналы ---
         self.btn_add.clicked.connect(self.add_task)
         self.input_task.returnPressed.connect(self.add_task)
         self.btn_delete.clicked.connect(self.delete_task)
+        self.btn_clear.clicked.connect(self.clear_tasks)
 
     def add_task(self):
         """Добавляет задачу из поля ввода в список."""
@@ -87,7 +88,7 @@ class MainWindow(QMainWindow):
         reply = QMessageBox.question(
             self,
             "Подтверждение удаления",
-            f"Удалить задачу {current_item.text()}?",
+            f"Удалить задачу «{current_item.text()}»?",
             QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
             QMessageBox.StandardButton.No,
         )
@@ -97,3 +98,26 @@ class MainWindow(QMainWindow):
 
         row = self.task_list.row(current_item)
         self.task_list.takeItem(row)
+
+    def clear_tasks(self):
+        """Очищает список задач после подтверждения."""
+        if self.task_list.count() == 0:
+            QMessageBox.warning(
+                self,
+                "Список пуст",
+                "Нет задач для очистки",
+            )
+            return
+
+        reply = QMessageBox.question(
+            self,
+            "Подтверждение очистки",
+            "Удалить все задачи?",
+            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+            QMessageBox.StandardButton.No,
+        )
+
+        if reply != QMessageBox.StandardButton.Yes:
+            return
+
+        self.task_list.clear()
