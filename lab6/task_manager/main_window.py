@@ -17,7 +17,7 @@ class MainWindow(QMainWindow):
         self.setWindowTitle("Менеджер задач")
         self.resize(500, 400)
 
-        # --- Элементы интерфейса ---
+        # Элементы интерфейса
         self.label_new_task = QLabel("Новая задача")
 
         self.input_task = QLineEdit()
@@ -32,7 +32,7 @@ class MainWindow(QMainWindow):
 
         self.label_count = QLabel("Количество задач: 0")
 
-        # --- Компоновка ---
+        # Компоновка
         input_layout = QHBoxLayout()
         input_layout.addWidget(self.label_new_task)
         input_layout.addWidget(self.input_task)
@@ -52,11 +52,19 @@ class MainWindow(QMainWindow):
         central_widget.setLayout(main_layout)
         self.setCentralWidget(central_widget)
 
-        # --- Сигналы ---
+        # Сигналы
         self.btn_add.clicked.connect(self.add_task)
         self.input_task.returnPressed.connect(self.add_task)
         self.btn_delete.clicked.connect(self.delete_task)
         self.btn_clear.clicked.connect(self.clear_tasks)
+
+        # Начальное состояние
+        self.update_counter()
+
+    def update_counter(self):
+        """Обновляет QLabel с количеством задач в списке."""
+        count = self.task_list.count()
+        self.label_count.setText(f"Количество задач: {count}")
 
     def add_task(self):
         """Добавляет задачу из поля ввода в список."""
@@ -72,6 +80,7 @@ class MainWindow(QMainWindow):
 
         self.task_list.addItem(text)
         self.input_task.clear()
+        self.update_counter()
 
     def delete_task(self):
         """Удаляет выбранную задачу после подтверждения."""
@@ -98,6 +107,7 @@ class MainWindow(QMainWindow):
 
         row = self.task_list.row(current_item)
         self.task_list.takeItem(row)
+        self.update_counter()
 
     def clear_tasks(self):
         """Очищает список задач после подтверждения."""
@@ -121,3 +131,4 @@ class MainWindow(QMainWindow):
             return
 
         self.task_list.clear()
+        self.update_counter()
