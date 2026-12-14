@@ -73,7 +73,7 @@ class MainWindow(QMainWindow):
         self.input_task.clear()
 
     def delete_task(self):
-        "Удаляет выбранную в списке задачу."
+        """Удаляет выбранную задачу после подтверждения."""
         current_item = self.task_list.currentItem()
 
         if current_item is None:
@@ -82,6 +82,17 @@ class MainWindow(QMainWindow):
                 "Задача не выбрана",
                 "Выберите задачу для удаления",
             )
+            return
+
+        reply = QMessageBox.question(
+            self,
+            "Подтверждение удаления",
+            f"Удалить задачу {current_item.text()}?",
+            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+            QMessageBox.StandardButton.No,
+        )
+
+        if reply != QMessageBox.StandardButton.Yes:
             return
 
         row = self.task_list.row(current_item)
