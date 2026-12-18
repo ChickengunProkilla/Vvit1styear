@@ -165,11 +165,9 @@ class MainWindow(QMainWindow):
         self.update_counter()
 
     def on_item_changed(self, item):
-        """Реакция на изменение элемента (например, установку галочки)."""
         self.update_counter()
 
     def update_counter(self):
-        """Обновляет QLabel с количеством задач и выполненных задач."""
         total = self.task_list.count()
         done = 0
 
