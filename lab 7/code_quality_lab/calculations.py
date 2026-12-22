@@ -8,9 +8,10 @@ def calc(a):
 
 
 def mx(a):
-    m = 0
+    m = a[0]
     for x in a:
-        m = max(m, x)
+        if x > m:
+            m = x
     return m
 
 
