@@ -1,3 +1,9 @@
+import sys
+from pathlib import Path
+
+
+import pytest
+
 from calculations import calculate_average, find_max, count_positive
 
 
@@ -11,6 +17,11 @@ def test_average_single_value():
 
 def test_average_negative():
     assert calculate_average([-10, 0, 10]) == 0
+
+
+def test_average_empty_list():
+    with pytest.raises(ValueError):
+        calculate_average([])
 
 
 def test_max_positive():
