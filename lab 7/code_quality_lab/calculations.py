@@ -1,4 +1,6 @@
 def calculate_average(numbers):
+    if not numbers:
+        raise ValueError("Список не должен быть пустым")
     total = 0
     for value in numbers:
         total = total + value
