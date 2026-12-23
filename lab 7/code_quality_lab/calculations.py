@@ -1,23 +1,21 @@
+def calculate_average(numbers):
+    total = 0
+    for value in numbers:
+        total = total + value
+    return total / len(numbers)
 
 
-def calc(a):
-    s = 0
-    for x in a:
-        s = s + x
-    return s / len(a)
+def find_max(numbers):
+    max_value = numbers[0]
+    for value in numbers:
+        if value > max_value:
+            max_value = value
+    return max_value
 
 
-def mx(a):
-    m = a[0]
-    for x in a:
-        if x > m:
-            m = x
-    return m
-
-
-def countpos(a):
-    c = 0
-    for x in a:
-        if x > 0:
-            c = c + 1
-    return c
+def count_positive(numbers):
+    count = 0
+    for value in numbers:
+        if value > 0:
+            count = count + 1
+    return count
