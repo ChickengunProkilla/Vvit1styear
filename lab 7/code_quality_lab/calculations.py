@@ -1,23 +1,14 @@
 def calculate_average(numbers):
     if not numbers:
         raise ValueError("Список не должен быть пустым")
-    total = 0
-    for value in numbers:
-        total = total + value
-    return total / len(numbers)
+    return sum(numbers) / len(numbers)
 
 
 def find_max(numbers):
-    max_value = numbers[0]
-    for value in numbers:
-        if value > max_value:
-            max_value = value
-    return max_value
+    if not numbers:
+        raise ValueError("Список не должен быть пустым")
+    return max(numbers)
 
 
 def count_positive(numbers):
-    count = 0
-    for value in numbers:
-        if value > 0:
-            count = count + 1
-    return count
+    return sum(1 for value in numbers if value > 0)
